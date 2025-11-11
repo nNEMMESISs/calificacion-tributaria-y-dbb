@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuam-Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+     {% load static %}
+    <link rel="stylesheet" href="{% static 'css/nuam.css' %}">
+
+</head>
+<body>
+    <!-- Barra Navegacion -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand">NUAM</a>
+            <div class="collapse navbar-collapse " id="navbarNav" style="font-family: 'Times New Roman', Times, serif;">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'index' %}">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Mercados</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Emisores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Relación con Inversionistas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Conócenos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Calificaciones</a>
+                    </li>
+                </ul>
+                
+            </div>
+        </div>
+        <li class="nav-item dropdown list-unstyled me-2" style="font-family: 'Times New Roman', Times, serif;">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-globe me-1"></i> Español
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end me-2">
+                <li><a class="dropdown-item" href="#">Español</a></li>
+                <li><a class="dropdown-item" href="#">English</a></li>
+            </ul>
+        </li>
+    </nav>
+
+  <!-- Login -->
+  <section class="hero-section" style="background-color: #C75528; padding: 4rem 0;">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-5">
+          <div class="card p-4" style="background-color: white; border-radius: 12px;">
+            <h2 class="text-center mb-4 fw-bold" style="color: #C75528; font-family: 'Times New Roman', Times, serif;">Iniciar sesión</h2>
+            <form method="POST" action="/login/">
+              {% csrf_token %}
+              <div class="mb-3">
+                <label for="id_username" class="form-label">Usuario</label>
+                <input type="text" name="username" class="form-control" id="id_username" required>
+              </div>
+              <div class="mb-3">
+                <label for="id_password" class="form-label">Contraseña</label>
+                <input type="password" name="password" class="form-control" id="id_password" required>
+              </div>
+              <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-secondary">Entrar</button>
+              </div>
+              {% if error %}
+                <p style="color: red;">{{ error }}</p>
+              {% endif %}
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="footer-heading" style="font-family: 'Times New Roman', Times, serif;">Sitios de interés</h6>
+                    <a href="#" class="footer-link" style="font-size: 14px;">Certificados Tributarios y de Participación Accionaria</a>
+                    <a href="#" class="footer-link" style="font-size: 14px;">Informe bursátil regional</a>
+                    <a href="#" class="footer-link" style="font-size: 14px;">Contáctenos</a>
+                    <a href="#" class="footer-link" style="font-size: 14px;">Estado de servicios</a>
+                    <a href="#" class="footer-link" style="font-size: 14px;">Términos y condiciones</a>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="footer-heading" style="font-family: 'Times New Roman', Times, serif;">Mercados</h6>
+                    <a href="#" class="footer-link" style="font-size: 14px;">Mercado único</a>
+                    <a href="#" class="footer-link" style="font-size: 14px;">Bolsa de Santiago</a>
+                    <a href="#" class="footer-link" style="font-size: 14px;">Bolsa de Valores Colombia</a>
+                    <a href="#" class="footer-link" style="font-size: 14px;">Bolsa de Valores Lima</a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="copyright">
+                        <p>&copy; 2024 Nuam. Todos los derechos reservados.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

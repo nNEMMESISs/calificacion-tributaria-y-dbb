@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuam-Calificaciones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+     {% load static %}
+    <link rel="stylesheet" href="{% static 'css/nuam.css' %}">
+
+</head>
+<body>
+    <!------------------- BARRA NAVEGACION ------------------------------>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand">NUAM</a>
+            <div class="collapse navbar-collapse " id="navbarNav" style="font-family: 'Times New Roman', Times, serif;">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Mercados</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Emisores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Relación con Inversionistas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Conócenos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Calificaciones</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <a class="nav-link" href="{% url 'logout' %}">Cerrar sesión</a>
+        <li class="nav-item dropdown list-unstyled me-2" style="font-family: 'Times New Roman', Times, serif;">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-globe me-1"></i> Español
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end me-2">
+                <li><a class="dropdown-item" href="#">Español</a></li>
+                <li><a class="dropdown-item" href="#">English</a></li>
+            </ul>
+        </li>
+    </nav>
+
+  <!---------------------------- BUSQUEDA CALIFICACIONES -------------------------->
+  <section class="py-5" style="background-color: #C75528;">
+    <div class="container">
+      <div class="bg-white p-4 rounded shadow-sm">
+        <h2 style="color: #C75528; font-family: 'Times New Roman', Times, serif; font-weight: bold;">Calificaciones Tributarias</h2>
+
+        <!-- MENSAJES -->
+        {% if messages %}
+          <div class="mt-3">
+            {% for message in messages %}
+              <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} mb-2" role="alert">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="row align-items-end">
+          <div class="col-md-3">
+            <label for="tipoMercado" class="form-label">Tipo de mercado</label>
+            <select id="tipoMercado" class="form-select">
+              <option>Acciones</option>
+              <option>Bonos</option>
+              <option>Fondos</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label for="origen" class="form-label">Origen</label>
+            <select id="origen" class="form-select">
+              <option>Corredor</option>
+              <option>Banco</option>
+              <option>Custodio</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label for="periodo" class="form-label">Periodo comercial</label>
+            <select id="periodo" class="form-select">
+              <option>2025</option>
+              <option>2024</option>
+              <option>2023</option>
+            </select>
+          </div>
+          <!-- Botones de Busqueda -->
+          <div class="col-md-3 d-flex gap-2">
+            <button class="btn btn-secondary mt-4">Buscar</button>
+            <button class="btn btn-secondary mt-4">Limpiar</button>
+          </div>
+        </div>
+
+        <!-- Filtro calificaciones -->
+        <div class="form-check mt-4">
+          <input class="form-check-input" type="checkbox" id="filtroSinCalificacion">
+          <label class="form-check-label" for="filtroSinCalificacion">
+            Calificaciones Pendientes
+          </label>
+        </div>
+
+        <!----------------------- PANEL DE RESULTADOS -------------------------------->
+        <div class="table-responsive mt-4">
+          <table class="table table-bordered table-striped align-middle">
+            <thead class="table-light">
+              <tr>
+                <th><input type="checkbox" /></th>
+                <th>Ejercicio</th>
+                <th>Instrumento</th>
+                <th>Fecha pago</th>
+                <th>Descripción</th>
+                <th>Secuencia evento</th>
+                <th>Factor actualización</th>
+                <th>Acogido ISFUT</th>
+                <th>Origen</th>
+                <th>F08</th><th>F09</th><th>F10</th><th>F11</th><th>F12</th><th>F13</th><th>F14</th><th>F15</th><th>F16</th><th>F17</th><th>F18</th><th>F19</th>
+                <th>F20</th><th>F21</th><th>F22</th><th>F23</th><th>F24</th><th>F25</th><th>F26</th><th>F27</th><th>F28</th><th>F29</th><th>F30</th><th>F31</th>
+                <th>F32</th><th>F33</th><th>F34</th><th>F35</th><th>F36</th><th>F37</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                {% for calificacion in calificaciones %}
+                <td><input type="checkbox" /></td>
+                <td>{{ calificacion.ejercicio_fiscal }}</td>
+                <td>{{ calificacion.instrumento }}</td>
+                <td>{{ calificacion.fecha_pago }}</td>
+                <td>{{ calificacion.descripcion }}</td>
+                <td>{{ calificacion.secuencia_evento }}</td>
+                <td>{{ calificacion.factor_actualizacion }}</td>
+                <td>{{ calificacion.acogida_isfut|yesno:"Sí,No" }}</td>
+                <td>{{ calificacion.id_cliente.tipo_cliente }}</td>
+                <td>{{ calificacion.id_factores.F08 }}</td><td>{{ calificacion.id_factores.F09 }}</td><td>{{ calificacion.id_factores.F10 }}</td>
+                <td>{{ calificacion.id_factores.F11 }}</td><td>{{ calificacion.id_factores.F12 }}</td><td>{{ calificacion.id_factores.F13 }}</td>
+                <td>{{ calificacion.id_factores.F14 }}</td><td>{{ calificacion.id_factores.F15 }}</td><td>{{ calificacion.id_factores.F16 }}</td>
+                <td>{{ calificacion.id_factores.F17 }}</td><td>{{ calificacion.id_factores.F18 }}</td><td>{{ calificacion.id_factores.F19 }}</td>
+                <td>{{ calificacion.id_factores.F20 }}</td><td>{{ calificacion.id_factores.F21 }}</td><td>{{ calificacion.id_factores.F22 }}</td>
+                <td>{{ calificacion.id_factores.F23 }}</td><td>{{ calificacion.id_factores.F24 }}</td><td>{{ calificacion.id_factores.F25 }}</td>
+                <td>{{ calificacion.id_factores.F26 }}</td><td>{{ calificacion.id_factores.F27 }}</td><td>{{ calificacion.id_factores.F28 }}</td>
+                <td>{{ calificacion.id_factores.F29 }}</td><td>{{ calificacion.id_factores.F30 }}</td><td>{{ calificacion.id_factores.F31 }}</td>
+                <td>{{ calificacion.id_factores.F32 }}</td><td>{{ calificacion.id_factores.F33 }}</td><td>{{ calificacion.id_factores.F34 }}</td>
+                <td>{{ calificacion.id_factores.F35 }}</td><td>{{ calificacion.id_factores.F36 }}</td><td>{{ calificacion.id_factores.F37 }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Botones de crud y carga de archivos -->
+        <div class="d-flex flex-wrap gap-3 justify-content-center mt-4">
+          <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalIngreso">Ingresar</button>
+          <button class="btn btn-secondary">Modificar</button>
+          <button class="btn btn-secondary">Eliminar</button>
+          <button class="btn btn-secondary">Copiar</button>
+          <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalCargaFactor">Carga por factor</button>
+          <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalCargaMontos">Cargar por monto</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!------------------------ VENTANA DE INGRESO MANUAL DE CALIFICACIONES ---------------------------->
+<div class="modal fade" id="modalIngreso" tabindex="-1" aria-labelledby="modalIngresoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content" id="textformModal">
+      <div class="modal-header" style="background-color: #C75528;">
+        <h5 class="modal-title text-white" id="modalIngresoLabel" style="font-weight: bold;">Ingreso Calificaciones Tributarias</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <!-- Formulario ingreso (solo UI; tu backend guarda en /carga_factor/ con otro form) -->
+      <div class="modal-body">
+        <form>
+          <!-- (UI de ejemplo; sin acción) -->
+          <!-- ... se mantiene tal como lo tenías ... -->
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ingresar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!------------------------- VENTANA DE CARGA POR FACTOR-------------------- -->
+<div class="modal fade" id="modalCargaFactor" tabindex="-1" aria-labelledby="modalCargaFactorLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content" id="modalCargaFactorContenido">
+      <div class="modal-header" style="background-color: #C75528;">
+        <h5 class="modal-title text-white" id="modalCargaFactorLabel">Carga de archivo por Factor</h5>
+      </div>
+
+      <!-- Form REAL que sube el archivo y luego ingresa -->
+      <form method="POST" action="/carga_factor/" enctype="multipart/form-data" id="formCargaFactor">
+        {% csrf_token %}
+        <div class="modal-body">
+          {% if form and form.initial.ejercicio %}
+            <div class="alert alert-success">
+              Archivo cargado correctamente. Ejercicio: {{ form.initial.ejercicio }}
+            </div>
+          {% endif %}
+          <div id="mensajeSuma" class="mt-2"></div><!-- Mensaje de error de las sumas -->
+
+          <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle small-text">
+              <thead class="table-light">
+                <tr>
+                  <th>Ejercicio</th>
+                  <th>Mercado</th>
+                  <th>Nemo</th>
+                  <th>Fec_pago</th>
+                  <th>Sec_eve</th>
+                  <th>Descripción</th>
+                  <th>F08</th><th>F09</th><th>F10</th><th>F11</th><th>F12</th><th>F13</th><th>F14</th>
+                  <th>F15</th><th>F16</th><th>F17</th><th>F18</th><th>F19</th><th>F20</th><th>F21</th>
+                  <th>F22</th><th>F23</th><th>F24</th><th>F25</th><th>F26</th><th>F27</th><th>F28</th>
+                  <th>F29</th><th>F30</th><th>F31</th><th>F32</th><th>F33</th><th>F34</th><th>F35</th><th>F36</th><th>F37</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>{{ form.ejercicio }}</td><td>{{ form.mercado }}</td><td>{{ form.nemo }}</td><td>{{ form.fec_pago }}</td>
+                  <td>{{ form.sec_eve }}</td><td>{{ form.descripcion }}</td>
+                  <td>{{ form.F08 }}</td><td>{{ form.F09 }}</td><td>{{ form.F10 }}</td><td>{{ form.F11 }}</td><td>{{ form.F12 }}</td>
+                  <td>{{ form.F13 }}</td><td>{{ form.F14 }}</td><td>{{ form.F15 }}</td><td>{{ form.F16 }}</td><td>{{ form.F17 }}</td>
+                  <td>{{ form.F18 }}</td><td>{{ form.F19 }}</td><td>{{ form.F20 }}</td><td>{{ form.F21 }}</td><td>{{ form.F22 }}</td>
+                  <td>{{ form.F23 }}</td><td>{{ form.F24 }}</td><td>{{ form.F25 }}</td><td>{{ form.F26 }}</td><td>{{ form.F27 }}</td>
+                  <td>{{ form.F28 }}</td><td>{{ form.F29 }}</td><td>{{ form.F30 }}</td><td>{{ form.F31 }}</td><td>{{ form.F32 }}</td>
+                  <td>{{ form.F33 }}</td><td>{{ form.F34 }}</td><td>{{ form.F35 }}</td><td>{{ form.F36 }}</td><td>{{ form.F37 }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="modal-footer d-flex justify-content-between">
+          <!-- Selector de archivo -->
+          <div>
+            {{ form.archivo_excel }}
+            <input type="file" name="archivo_excel" id="archivoFactor" hidden>
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('archivoFactor').click();">
+              Seleccionar archivo
+            </button>
+          </div>
+
+          <!-- Botones finales -->
+          <div>
+            <button type="button" class="btn btn-secondary" onclick="verificarSuma()">Verificar factores</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary" onclick="validarYEnviar()">Ingresar</button>
+          </div>
+        </div>
+
+        {% if mostrar_modal %}
+        <script>
+          document.addEventListener('DOMContentLoaded', function () {
+            var modal = new bootstrap.Modal(document.getElementById('modalCargaFactor'));
+            modal.show();
+          });
+        </script>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+</div>
+
+<!----------------- VENTANA PARA CARGAS POR MONTOS ------------->
+<div class="modal fade" id="modalCargaMontos" tabindex="-1" aria-labelledby="modalCargaMontosLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content" id="modalCargaMontosContenido">
+      <div class="modal-header" style="background-color: #C75528;">
+        <h5 class="modal-title text-white" id="modalCargaMontosLabel">Carga de archivo por Monto</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <!-- Panel principal de ejemplo (sin acción real por ahora) -->
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped align-middle small-text">
+            <thead class="table-light">
+              <tr>
+                <th>Ejercicio</th>
+                <th>Mercado</th>
+                <th>Nemo</th>
+                <th>Fec_pago</th>
+                <th>Sec_eve</th>
+                <th>Descripción</th>
+                <th>F08</th><th>F09</th><th>F10</th><th>F11</th><th>F12</th><th>F13</th><th>F14</th><th>F15</th><th>F16</th><th>F17</th><th>F18</th><th>F19</th>
+                <th>F20</th><th>F21</th><th>F22</th><th>F23</th><th>F24</th><th>F25</th><th>F26</th><th>F27</th><th>F28</th><th>F29</th><th>F30</th><th>F31</th>
+                <th>F32</th><th>F33</th><th>F34</th><th>F35</th><th>F36</th><th>F37</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2025</td>
+                <td>Acciones</td>
+                <td>XYZ</td>
+                <td>15/04/2025</td>
+                <td>001</td>
+                <td>Distribución de dividendos</td>
+                <td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td>
+                <td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td>
+                <td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer d-flex justify-content-between">
+        <form id="formCargaMontos">
+          <input type="file" id="archivoMontos" hidden>
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('archivoMontos').click();">
+            Seleccionar archivo
+          </button>
+        </form>
+
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-secondary">Ingresar</button>
+          <button type="button" class="btn btn-secondary">Calcular factores</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!----------------- FOOTER -------------->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h6 class="footer-heading" style="font-family: 'Times New Roman', Times, serif;">Sitios de interés</h6>
+          <a href="#" class="footer-link" style="font-size: 14px;">Certificados Tributarios y de Participación Accionaria</a>
+          <a href="#" class="footer-link" style="font-size: 14px;">Informe bursátil regional</a>
+          <a href="#" class="footer-link" style="font-size: 14px;">Contáctenos</a>
+          <a href="#" class="footer-link" style="font-size: 14px;">Estado de servicios</a>
+          <a href="#" class="footer-link" style="font-size: 14px;">Términos y condiciones</a>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h6 class="footer-heading" style="font-family: 'Times New Roman', Times, serif;">Mercados</h6>
+          <a href="#" class="footer-link" style="font-size: 14px;">Mercado único</a>
+          <a href="#" class="footer-link" style="font-size: 14px;">Bolsa de Santiago</a>
+          <a href="#" class="footer-link" style="font-size: 14px;">Bolsa de Valores Colombia</a>
+          <a href="#" class="footer-link" style="font-size: 14px;">Bolsa de Valores Lima</a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <div class="copyright">
+            <p>&copy; 2024 Nuam. Todos los derechos reservados.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auto-submit al seleccionar archivo -->
+  <script>
+    document.getElementById('archivoFactor').addEventListener('change', function () {
+      document.getElementById('formCargaFactor').submit();
+    });
+  </script>
+
+  <!-- Evita "Enter" accidental -->
+  <script>
+    document.getElementById('formCargaFactor').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') e.preventDefault();
+    });
+  </script>
+
+  <!-- Verificación de sumatoria y envío controlado -->
+  <script>
+    function verificarSuma() {
+      let suma = 0;
+      for (let i = 8; i <= 37; i++) {
+        let campo = document.getElementById(`id_F${i.toString().padStart(2, '0')}`);
+        if (campo) {
+          let valor = parseFloat(String(campo.value).replace(',', '.')) || 0;
+          suma += valor;
+        }
+      }
+      let mensaje = document.getElementById('mensajeSuma');
+      mensaje.innerHTML = `Suma actual de factores: <strong>${suma.toFixed(4)}</strong>`;
+      if ((suma < 1) && (suma > 0)) {
+        mensaje.innerHTML += `<br><span class="text-success"> La suma está dentro del rango permitido.</span>`;
+      } else {
+        mensaje.innerHTML += `<br><span class="text-danger"> La suma está fuera del rango permitido.</span>`;
+      }
+    }
+
+    function validarYEnviar() {
+      let suma = 0;
+      for (let i = 8; i <= 37; i++) {
+        let campo = document.getElementById(`id_F${i.toString().padStart(2, '0')}`);
+        if (campo) {
+          let valor = parseFloat(String(campo.value).replace(',', '.')) || 0;
+          suma += valor;
+        }
+      }
+      let mensaje = document.getElementById('mensajeSuma');
+      mensaje.innerHTML = `Suma actual de factores: <strong>${suma.toFixed(4)}</strong>`;
+      if ((suma > 0.9) || (suma < 0.1)) {
+        mensaje.innerHTML += `<br><span class="text-danger">No se puede ingresar: la suma está fuera del rango permitido.</span>`;
+        return;
+      }
+      document.getElementById('formCargaFactor').submit();
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

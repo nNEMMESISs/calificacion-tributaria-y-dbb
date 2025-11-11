@@ -1,0 +1,184 @@
+:root {
+            --primary-color: #eb7425;
+            --secondary-color: #5d6064;
+            --accent-color: #ffffff;
+            --light-bg: #f8fafc;
+            --dark-text: #1e293b;
+            --border-color: #e2e8f0;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .nav-link {
+            color: #6e6e6e;
+            font-weight: bold;
+            margin: 0 0.5rem;
+            font-size: 16.1px;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .dropdown-item:hover {
+            background-color: #F2916B;
+        }
+        
+        .btn-primary {
+            background-color: #5d6064;
+            border-color: white;
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+            border-width: 2px;
+        }
+
+        .btn-primary:hover {
+            background-color: #FFA87D;
+            border-color: #000000;
+        }
+
+        .btn-secondary {
+            background-color: #5d6064;
+            border-color: #F2916B;
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+            border-width: 2px;
+        }
+
+        .btn-secondary:active {
+        background-color: #0d6efd !important;
+        border-color: #0d6efd !important;
+        color: #fff !important;
+        }
+
+        .btn-secondary:hover {
+            background-color: #FFA87D;
+            border-color: #000000;
+        }
+        
+        
+        .hero-section {
+            background-color: #C75528;
+            padding: 5rem 0;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        #tituloNews {
+            color: #C75528;
+        }
+
+        .galeria {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+        }
+
+        .imagen-item {
+        width: 250px;
+        height: 250px;
+        text-align: center;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        background-color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        }
+
+        .imagen-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover; /* recorta la imagen al contenedor */
+        border-radius: 8px 8px 0 0;
+        }
+
+        .imagen-item p {
+        margin: 5px 0;
+        font-size: 0.9em;
+        font-weight: bold;
+        }
+
+        #textformModal {
+        font-size: 13px;
+        }
+
+        #imputCompact {
+        font-size: 0.7rem;
+        padding: 3px 7px;
+        height: auto;
+        }
+    
+        .footer {
+            background-color: #2B2A2A;
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-heading {
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: #C75528;
+        }
+        
+        .footer-link {
+            color: #fafcff;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-link:hover {
+            color: white;
+        }
+        
+        .copyright {
+            border-top: 1px solid #ffffff;
+            padding-top: 2rem;
+            margin-top: 3rem;
+            color: white;
+            text-align: center;
+        }
